@@ -365,17 +365,19 @@
       "description": "On 125 public C4 checkpoints (7M-2.8B parameters, 1-64 epochs), cross-fitted scalar temperature scaling removes about a third of the fitted data-repetition penalty: rho = 0.682 (95% bootstrap interval 0.580-0.858). Exploratory results: the preregistered evaluator check failed, and the hypothesis that at least half of the fitted penalty would disappear was not supported."
     },
     {
-      "@type": "Dataset",
-      "name": "Long documents make a training batch smaller than it looks: measuring within-document gradient correlation",
-      "url": "https://severinvisionary.github.io/doc-batch-gradients/",
+      "@type": "ScholarlyArticle",
+      "name": "Long documents make a training batch slightly smaller",
+      "url": "https://www.alphaxiv.org/abs/2610.long-documents-make-a-training-batch-smaller-than-it-looks",
       "identifier": "https://doi.org/10.5281/zenodo.23268861",
       "datePublished": "2026-10-09",
+      "dateModified": "2026-12-19",
+      "version": "8.2",
       "creator": {
         "@type": "Person",
         "name": "Hanyu Yang"
       },
       "license": "https://creativecommons.org/licenses/by/4.0/",
-      "description": "A preregistered measurement on Pythia and OLMo-2 checkpoints, using 512-token chunks grouped by document: at equal tokens, a whole-document 16K-token block has 3.5-4.9 times fewer effective independent samples than packed web text on code repositories and about 2.3 times fewer on arXiv, while PG-19 books are close to the control. Code and gradient Gram matrices are public."
+      "description": "Chunks of one long document share a topic, so a batch built from them has a smaller effective batch size than the same number of tokens from many documents. On two open models, with code repositories and recent arXiv papers, the reduction is small once each chunk is read together with the text before it: the effective batch size is about 19% smaller. The reduction grows from 16K-token to 32K-token sequences on both corpora."
     },
     {
       "@type": "ScholarlyArticle",
@@ -959,17 +961,20 @@ half of the fitted penalty would disappear was not supported.</div>
 </div>
 
 <div class="work">
-<h2><a href="https://severinvisionary.github.io/doc-batch-gradients/">Long documents make a training batch smaller than it looks</a></h2>
-<div class="result">Chunks of one code repository or paper give correlated gradients out to 16K tokens. At equal
-tokens, a whole-document 16K block has 3.5&ndash;4.9&times; fewer effective independent samples than packed web text
-on code and about 2.3&times; fewer on arXiv, measured with 512-token chunks on Pythia and OLMo-2 checkpoints; books
-stay close to the control. <strong>Corrected 17 Nov 2026:</strong> in full causal context the ratio is about 1.3, below the 1.5 hurdle; the 512-token standalone chunks overstated the excess about fivefold, exploratory (<a href="https://doi.org/10.5281/zenodo.24302210">version 7</a>).</div>
+<h2><a href="https://www.alphaxiv.org/abs/2610.long-documents-make-a-training-batch-smaller-than-it-looks">Long documents make a training batch slightly smaller</a></h2>
+<div class="result">Chunks of one long document share a topic, so a batch built from them has a smaller effective batch
+size than the same number of tokens from many documents. On two open models, with code repositories and recent
+arXiv papers, the reduction is small once each chunk is read together with the text before it: the effective batch
+size is about 19% smaller. The reduction grows from 16K-token to 32K-token sequences on both corpora. Versions
+before 17 Nov 2026 read each chunk on its own and overstated the reduction about fivefold.</div>
 <p class="links">
-  <a href="https://severinvisionary.github.io/doc-batch-gradients/">illustrated post</a> &middot;
-  <a href="https://github.com/SeverinVisionary/doc-batch-gradients">code and data</a> &middot;
-  <a href="https://doi.org/10.5281/zenodo.23268861">doi:10.5281/zenodo.23268861</a> &middot;
+  Zenodo v8.2 DOI <a href="https://doi.org/10.5281/zenodo.25441811">10.5281/zenodo.25441811</a> &middot;
+  <a href="https://doi.org/10.5281/zenodo.23268861">all versions</a> &middot;
   <a href="https://www.alphaxiv.org/abs/2610.long-documents-make-a-training-batch-smaller-than-it-looks">alphaXiv</a> &middot;
-  preregistered measurement, 9 Oct 2026
+  <a href="https://doi.org/10.5281/zenodo.24237717">data</a> &middot;
+  <a href="https://github.com/SeverinVisionary/doc-batch-gradients">code</a> &middot;
+  <a href="https://severinvisionary.github.io/doc-batch-gradients/">illustrated post on the first version</a> &middot;
+  preprint, 9 Oct 2026, updated 19 Dec 2026
 </p>
 </div>
 
