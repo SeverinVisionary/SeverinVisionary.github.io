@@ -58,7 +58,7 @@
     "Machine learning",
     "Probability"
   ],
-  "abstract": "We ask how fast AdaGrad drives the average gradient norm to zero on smooth nonconvex problems when the stochastic gradient has only a finite p-th moment, 1<p<=2. With symmetric noise the rate is T^-(p-1)/(2p) for every p, and this is sharp at a fixed step size. With general noise and small damping, Liu's slower exponent (3p-4)/(4p) is sharp for every step size, and for p<=4/3 no polynomial rate holds. The cause is a climb: asymmetric noise pushes AdaGrad uphill, and the height it gains pays for a long descent that heavy-tailed noise makes slow. Damping limits that height. For damping lambda=sigma T^alpha and a fixed step size we find the exponent across the whole window: it grows linearly in alpha wherever it is positive, and becomes the symmetric one at alpha=(2-p)/p. The matching upper bounds come from Liu's own lemmas with the damping retained.",
+  "abstract": "We study AdaGrad on smooth objectives with a bounded initial gap and conditionally unbiased noise with a finite p-th moment, 1 < p <= 2. At fixed positive step size and damping, conditional symmetry gives the sharp exponent (p-1)/(2p) for the expected average gradient norm. Without symmetry, a one-dimensional construction matches Liu's slower exponent (3p-4)/(4p) for 4/3 < p < 2 at small damping, uniformly over step sizes. For p <= 4/3, it rules out every positive polynomial rate. The construction uses asymmetric noise to make AdaGrad climb, then symmetric heavy-tailed noise to slow its descent. The gained height makes the descent long despite the bounded initial gap. The instance depends on the horizon and algorithm parameters, and its noise law changes with position. Damping limits the climb; scales from sigma T^((2-p)/p) to sigma T^(1/p) recover the symmetric exponent at fixed step size.",
   "image": "https://severinvisionary.github.io/adagrad-heavy-tailed-noise/fig_rates.png",
   "encoding": {
     "@type": "MediaObject",
@@ -142,15 +142,16 @@ It is real, and it is caused by asymmetry: with symmetric noise the rate is
 small damping <strong>(3<i>p</i>&minus;4)/(4<i>p</i>) is sharp for every step size</strong>.</div>
 
 <h2>Abstract</h2>
-<p>We ask how fast AdaGrad drives the average gradient norm to zero on smooth nonconvex problems when the
-stochastic gradient has only a finite <i>p</i>-th moment, 1 &lt; <i>p</i> &le; 2. With symmetric noise the rate is
-<i>T</i><sup>&minus;(<i>p</i>&minus;1)/(2<i>p</i>)</sup> for every <i>p</i>, and this is sharp at a fixed step size. With
-general noise and small damping, Liu's slower exponent (3<i>p</i>&minus;4)/(4<i>p</i>) is sharp for every step size,
-and for <i>p</i> &le; 4/3 no polynomial rate holds. The cause is a climb: asymmetric noise pushes AdaGrad uphill,
-and the height it gains pays for a long descent that heavy-tailed noise makes slow. Damping limits that height.
-For damping &lambda; = &sigma;<i>T</i><sup>&alpha;</sup> and a fixed step size we find the exponent across the whole
-window: it grows linearly in &alpha; wherever it is positive, and becomes the symmetric one at
-&alpha; = (2&minus;<i>p</i>)/<i>p</i>. The matching upper bounds come from Liu's own lemmas with the damping retained.</p>
+<p>We study AdaGrad on smooth objectives with a bounded initial gap and conditionally unbiased noise with a
+finite <i>p</i>-th moment, 1 &lt; <i>p</i> &le; 2. At fixed positive step size and damping, conditional
+symmetry gives the sharp exponent (<i>p</i>&minus;1)/(2<i>p</i>) for the expected average gradient norm.
+Without symmetry, a one-dimensional construction matches Liu's slower exponent (3<i>p</i>&minus;4)/(4<i>p</i>)
+for 4/3 &lt; <i>p</i> &lt; 2 at small damping, uniformly over step sizes. For <i>p</i> &le; 4/3, it rules out
+every positive polynomial rate. The construction uses asymmetric noise to make AdaGrad climb, then symmetric
+heavy-tailed noise to slow its descent. The gained height makes the descent long despite the bounded initial
+gap. The instance depends on the horizon and algorithm parameters, and its noise law changes with position.
+Damping limits the climb; scales from &sigma;<i>T</i><sup>(2&minus;<i>p</i>)/<i>p</i></sup> to
+&sigma;<i>T</i><sup>1/<i>p</i></sup> recover the symmetric exponent at fixed step size.</p>
 
 <h2>Results</h2>
 <p>Rate exponents <i>r</i> with <i>R<sub>T</sub></i> &asymp; <i>T</i><sup>&minus;<i>r</i></sup> up to logarithms, at a
